@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ModelLedger · 科研模型库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c3046;background:#f4f6fa;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;--line:#e1e7ee;--blue:#2359c4;--dim:#637589}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d8e0eb;border-radius:7px;background:white;padding:7px 12px;min-width:0}button,select{cursor:pointer}button:hover{border-color:#9ab6ec;color:var(--blue);background:#f0f5ff}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid #81a7ef}h1,h2,h3,p{margin:0}h1{font-size:24px;line-height:1.4}h2{font-size:18px}h3{font-size:15px}small,.muted{font-size:12px;color:var(--dim)}.row,header,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1}header{height:70px;background:white;padding:0 22px;border-bottom:1px solid var(--line);flex-wrap:nowrap}header strong{font-size:18px;white-space:nowrap}header input{background:#f6f8fb;width: min(42vw,620px);margin:auto;padding:10px 16px}.logo,.primary{background:var(--blue);color:white;border-color:var(--blue)}.logo{display:grid;place-items:center;height:34px;width:34px;border-radius:10px;font-size:20px;font-weight:bold}.primary:hover{background:#1748aa;color:white}.dot{color:#16816c;font-size:12px}.layout{display:grid;grid-template-columns:195px clamp(290px,25vw,395px) minmax(0,1fr);height:calc(100vh - 70px)}nav,aside,main{overflow:auto}nav,aside{background:white;border-right:1px solid var(--line)}nav{padding:20px 12px;background:#fafbfd}nav button,.plain{background:none;border:0}nav button{display:flex;align-items:center;gap:9px;width:100%;padding:10px;font-weight:500}nav small{margin-left:auto}.cap{display:block;font-size:12px;color:var(--dim);padding:18px 10px 8px}.symbol{width:24px;height:24px;display:inline-grid;place-items:center;color:var(--color);background:color-mix(in srgb,var(--color) 10%,white);border-radius:6px;font:bold 11px Segoe UI}nav .on,.on{background:#eaf1ff;color:var(--blue);font-weight:600}aside>div:first-child{padding:16px;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:1}aside select{font-size:12px;padding:5px;max-width:130px}.item{border:0;border-bottom:1px solid #edf0f4;border-radius:0;width:100%;text-align:left;padding:14px 17px;display:grid;gap:6px;overflow:hidden}.item.on{box-shadow:inset 3px 0 var(--blue);font-weight:400}.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.item b{font-size:15px}.id,code{font:12px Consolas,monospace;color:#536980}.pill{background:#edf3fc;color:#355f9d;font-size:12px;padding:2px 8px;border-radius:5px;display:inline-block}.green{color:#127262;background:#e3f6f0}main{padding:22px 25px 60px;scrollbar-gutter:stable}article{max-width:1240px;margin:auto;overflow-wrap:anywhere}.box{background:white;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:15px}.box h3{margin-bottom:6px}.box p{white-space:pre-wrap}.result{background:#f0f8f7;padding:12px 16px;border-left:3px solid #299482;border-radius:4px;margin-top:14px;color:#20574e}.tabs{display:flex;gap:20px;border-bottom:1px solid #dbe3ed;margin:16px 0 12px}.tabs button{border:0;background:none;padding:9px 1px;border-radius:0}.tabs .on{border-bottom:3px solid var(--blue)}.table{overflow:auto;max-height:350px;margin:10px -4px}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:9px;border-bottom:1px solid #edf0f4}th{position:sticky;top:0;background:#f6f8fb;font-weight:500;color:#566980}tr.pick{cursor:pointer}tr.pick:hover,tr.selected{background:#eef4ff}td button{padding:3px 7px;font-size:12px}.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:9px;margin:12px 0}.kv div{border-radius:7px;background:#f6f8fb;padding:10px 13px}.kv b{font-size:15px;display:block;font-weight:600}.link{border:0;background:none;color:var(--blue);padding:2px}.path{font-size:12px;color:#5b6f87;margin:6px 0}.empty{text-align:center;padding:32px 12px;color:var(--dim)}dialog{width:min(560px,94vw);max-height:90vh;border:none;border-radius:14px;padding:24px;color:inherit}dialog::backdrop{background:#14243966}dialog label{display:grid;gap:4px;margin:10px 0;font-size:13px}textarea{resize:vertical;min-height:65px}#msg{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#152d46;color:white;padding:10px 20px;border-radius:9px;max-width:80vw}details{margin:10px 0}summary{cursor:pointer;color:var(--blue)}pre{white-space:pre-wrap;word-break:break-all;font-size:12px}input[type=checkbox]{accent-color:var(--blue)}.warn{color:#9b541a}.pad{margin:10px 0}.activeID{color:#2257bd;font-weight:600}hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(max-width:1120px){.layout{grid-template-columns:160px 260px minmax(0,1fr)}nav{padding:10px 4px}main{padding:15px}.box{padding:14px}header .dot{display:none}}
+@media(max-width:850px){.layout{display:block;height:auto}nav{display:flex;overflow-x:auto;padding:6px;white-space:nowrap}nav .cap,nav hr,nav select,header strong{display:none}aside{max-height:265px}header{padding:0 10px}header input{flex:1}main{overflow:visible}.tabs{gap:12px}}
+</style>
+<header><span class="logo">M</span><strong>科研模型库</strong><span class="muted">ModelLedger</span><input id="q" type="search" placeholder="搜索模型、目的、工况、运行编号或结果…" aria-label="全库搜索"><span class="dot">● 本地数据库</span><button class="primary" data-act="link">＋ 添加模型</button><button id="refresh">刷新</button></header>
+<div class="layout"><nav></nav><aside></aside><main><article>正在读取模型…</article></main></div><dialog></dialog><div id="msg" hidden></div>
+<script>
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),ref=m=>m.id+'@'+m.version
+let D,models,soft='',mode='models',tag='',filter='',key='',rid='',tab='运行记录',pair=[],timer
+const apps={JMG:['JMAG','JM','#265eca'],SLX:['Simulink','SL','#117b90'],MAT:['MATLAB','M','#bb5a17'],ASM:['SolidWorks','SW','#ba4146'],PRT:['SolidWorks','SW','#ba4146'],DRW:['SolidWorks','SW','#ba4146'],ORG:['Origin','Or','#6647a7'],PY:['Python','Py','#14705e'],CAD:['CAD 交换文件','3D','#516789'],DWG:['DWG','2D','#98691e'],EPR:['其他工程','E','#505a77'],DIC:['Simulink','SL','#117b90']}
+const app=m=>apps[m.id.match(/^[A-Z]+/)[0]]||apps.EPR
+const note=k=>D.notes[k]||{},title=m=>note(ref(m)).title||m.path.replaceAll('\\','/').split('/').pop(),parts=s=>(s||'').split(/[,，、\s]+/).filter(Boolean)
+function toast(s){clearTimeout(timer);$('#msg').textContent=s;$('#msg').hidden=false;timer=setTimeout(()=>$('#msg').hidden=true,3600)}
+async function api(url,data){let x=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{}),obj=await x.json();if(!x.ok)throw Error(obj.error||'请重新启动平台');return obj}
+function btn(text,act,val='',cls=''){return '<button type="button" class="'+cls+'" data-act="'+act+'" data-val="'+esc(val)+'">'+esc(text)+'</button>'}
+function loc(path){return path?'<div class="path">'+esc(path)+' '+btn('定位文件','loc',path,'link')+' · '+btn('复制路径','copy',path,'link')+'</div>':''}
+function opts(arr,sel){return arr.map(([v,t])=>'<option value="'+esc(v)+'" '+(sel===v?'selected':'')+'>'+esc(t)+'</option>').join('')}
+function icon(a){return '<span class="symbol" style="--color:'+a[2]+'">'+a[1]+'</span>'}
+async function load(){
+ D=await api('data')
+ D.runs.forEach(r=>r.p=JSON.parse(r.parameters))
+ models=D.history.map(m=>{
+ let k=ref(m),runs=D.runs.filter(r=>r.model===k),studies=D.studies.filter(s=>s.model===k),param=D.parameters.filter(x=>x.model===k)
+ let current=D.models.find(x=>ref(x)===k)
+ let search=JSON.stringify([m,app(m)[0],note(k),runs,runs.map(r=>note(r.run)),studies,param]).toLowerCase()
+ return {...m,...current,runs,studies,param,current:!!current,search}
+ }).sort((a,b)=>Number(!!b.runs.length)-Number(!!a.runs.length)||Number(!!note(ref(b)).title)-Number(!!note(ref(a)).title)||a.id.localeCompare(b.id))
+ render()
+}
+function render(){
+ let all=models.filter(m=>m.current),ns=Array.from(new Set(Object.values(apps).map(a=>a[0]))),tags=[...new Set(models.flatMap(m=>parts(note(ref(m)).tags)))]
+ $('nav').innerHTML=btn('模型库  ·  '+all.length,'mode','models',mode==='models'?'on':'')+btn('运行台账  ·  '+D.runs.length,'mode','runs',mode==='runs'?'on':'')+btn('历史版本  ·  '+models.length,'mode','history',mode==='history'?'on':'')+'<hr><span class="cap">按软件筛选</span>'+btn('全部软件','soft','',!soft?'on':'')+ns.map(n=>{
+ let group=all.filter(m=>app(m)[0]===n)
+ return group.length?'<button class="'+(soft===n?'on':'')+'" data-act="soft" data-val="'+n+'">'+icon(app(group[0]))+n+'<small>'+group.length+'</small></button>':''
+ }).join('')+'<span class="cap">研究标签</span><select style="width:100%" id="tag">'+opts([['','全部标签'],...tags.map(t=>[t,t])],tag)+'</select>'
+ let terms=$('#q').value.toLowerCase().trim().split(/\s+/),match=s=>terms.every(t=>s.includes(t))
+ let list=models.filter(m=>(mode!=='models'||m.current)&&(!soft||app(m)[0]===soft)&&(!tag||parts(note(ref(m)).tags).includes(tag))&&(!filter||filter==='linked'&&m.linked||filter==='used'&&m.runs.length||filter==='empty'&&!note(ref(m)).purpose||m.path.toLowerCase().endsWith(filter)))
+ let rows=mode==='runs'?list.flatMap(m=>m.runs.filter(r=>match(JSON.stringify([r,note(r.run),m.id,m.path,note(ref(m)),app(m)[0]]).toLowerCase())).map(r=>({m,r}))):list.filter(m=>match(m.search)).map(m=>({m}))
+ let chosen=rows.find(x=>ref(x.m)===key&&(!x.r||x.r.run===rid))||rows.find(x=>ref(x.m)===key)||rows[0]
+ if(chosen){
+   key=ref(chosen.m)
+   let matches=chosen.m.runs.filter(r=>match(JSON.stringify([r,note(r.run)]).toLowerCase()))
+   if(chosen.r)rid=chosen.r.run
+   else if(matches.length&&!matches.some(r=>r.run===rid))rid=matches[0].run
+   else if(!chosen.m.runs.some(r=>r.run===rid))rid=chosen.m.runs[0]?.run||''
+ }
+ let scroll=$('aside').scrollTop
+ $('aside').innerHTML='<div class="between"><h3>'+({runs:'运行',models:'模型',history:'版本'})[mode]+' · '+rows.length+'</h3><select aria-label="分类" id="filter">'+opts([['','全部分类'],['linked','路径引用'],['used','有运行记录'],['empty','待补目的'],['.sldasm','装配体'],['.sldprt','零件'],['.slddrw','工程图']],filter)+'</select></div>'+rows.map(({m,r})=>'<button class="item '+(key===ref(m)&&(!r||r.run===rid)?'on':'')+'" data-act="choose" data-val="'+ref(m)+'|'+(r?.run||'')+'"><span class="between"><span class="id">'+esc(r?.run||m.id)+'</span><small>'+esc(r?.kind||app(m)[0])+'</small></span><b class="clip" title="'+esc(m.path)+'">'+esc(r?runTitle(r):title(m))+'</b><span class="clip muted">'+esc(r?m.id+' · '+title(m):m.path.replaceAll('\\','/').split('/').slice(-2,-1)[0]||m.path)+'</span><span class="between"><small>v'+esc(m.version)+' · '+esc(r?.status||m.status)+'</small>'+(r?esc(metric(r)):m.runs.length?'<span class="pill green">'+m.runs.length+' 次运行</span>':'')+'</span></button>').join('')+(rows.length?'':'<div class="empty">无匹配记录<br>'+btn('清空筛选','reset','','link')+'</div>')
+ $('aside').scrollTop=scroll
+ if(chosen)detail(chosen.m);else $('article').innerHTML='<div class="empty">使用右上角「添加模型」登记文件，或更改筛选条件。</div>'
+}
+const labels={case:'工况',study:'研究名称',mode:'方法',model:'模型',version:'软件版本',extra:'参数',date:'日期',result:'结果',purpose:'目的',title:'名称'}
+const val=v=>v===''||v==null?'—':typeof v==='boolean'?v?'开启':'关闭':typeof v==='object'?JSON.stringify(v):String(v)
+const fmt=v=>/^-?\d+\.\d{6,}$/.test(String(v))?Number(v).toPrecision(6):val(v)
+function kv(obj){return '<div class="kv">'+Object.entries(obj).map(([k,v])=>'<div title="'+esc(k+' = '+val(v))+'"><small>'+esc(labels[k]||k)+'</small><b>'+esc(fmt(v))+'</b></div>').join('')+'</div>'}
+function runTitle(r){return note(r.run).title||r.p.title||r.p.date||r.kind}
+function metric(r){return note(r.run).result||r.p.result||'查看记录'}
+function table(head,rows){return '<div class="table"><table><thead><tr>'+head.map(t=>'<th>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+function detail(m){
+ let n=note(key),related=D.runs.filter(x=>x.p.关联工程===key),other=models.filter(x=>x.package===m.package&&ref(x)!==key)
+ let html='<div class="between"><div class="row">'+icon(app(m))+'<b>'+app(m)[0]+'</b><code>'+esc(m.id)+' / v'+esc(m.version)+'</code><span class="pill">'+esc(m.current?m.status:'历史快照')+'</span></div><div class="row">'+btn('编辑档案','edit',key)+btn('＋ 补录运行','add',key,'primary')+'</div></div><h1 class="pad">'+esc(title(m))+'</h1>'+modelActions(m)+(!m.current?'<p class="warn">历史版本的路径指向工作区，当前文件可能已变化。请自行保管历史原件。</p>':'')
+ html+='<div class="box"><div class="between"><h3>研究目的</h3><small>'+esc(n.date||'日期待补充')+'</small></div><p>'+esc(n.purpose||'待补充，可通过“编辑档案”登记研究目的。')+'</p>'+parts(n.tags).map(t=>'<span class="pill">'+esc(t)+'</span> ').join('')+(n.result?'<div class="result"><b>研究结论</b><p>'+esc(n.result)+'</p></div>':'')+(n.source?'<details><summary>查看资料来源</summary>'+loc(n.source)+'</details>':'')+'</div>'
+ let tabs=['运行记录','模型参数','版本与来源']
+ html+='<div class="tabs">'+tabs.map((t,i)=>btn(t+(i===0?' '+m.runs.length:''),'tab',t,tab===t?'on':'')).join('')+'</div>'
+ if(tab===tabs[0]){
+ html+='<div class="box"><div class="between"><h3>工况与结果</h3><small>勾选两项对比 · '+pair.length+'/2</small></div>'
+ if(m.runs.length)html+=table(['对比','运行编号','参数 / 工况','关键结果'],m.runs.map(r=>'<tr class="pick '+(rid===r.run?'selected':'')+'" data-act="run" data-val="'+r.run+'"><td><input type="checkbox" aria-label="对比 '+r.run+'" value="'+r.run+'" '+(pair.includes(r.run)?'checked':'')+'></td><td>'+btn(r.run,'run',r.run,'link')+'</td><td>'+esc(runTitle(r))+'</td><td>'+esc(metric(r))+'</td></tr>'))
+ else html+='<p class="muted">尚未绑定单次运行。'+(m.studies.length?'可查看研究清单中的历史结果状态。':'可从现有文件补录。')+'</p>'
+ if(other.length)html+='<p class="muted">相同指纹的其他入口 '+other.map(x=>btn(x.id+' ('+x.runs.length+' 次)','go',ref(x),'link')).join(' ')+'</p>'
+ html+='</div>'
+ if(pair.length===1)html+='<div class="between pad"><small>已选择 '+esc(pair[0])+'，可跨模型选择另一条运行。</small>'+btn('清除','clear')+'</div>';if(pair.length===2){let a=pair.map(id=>D.runs.find(x=>x.run===id));html+='<div class="box"><div class="between"><h3>运行对比</h3>'+btn('清除','clear')+'</div>'+table(['字段',...pair],[...new Set(['modelRef',...a.flatMap(r=>Object.keys(r.p))])].map(k=>{let v=a.map(x=>val(k==='modelRef'?x.model:x.p[k]));return '<tr class="'+(v[0]!==v[1]?'selected':'')+'"><td>'+esc(k==='modelRef'?'模型版本':labels[k]||k)+'</td>'+v.map(i=>'<td>'+esc(i)+'</td>').join('')+'</tr>'}))+'</div>'}
+ let r=m.runs.find(x=>x.run===rid)
+ if(r){let u=note(rid),p=r.p,c=p.config||{},use=''
+ html+='<div class="box"><div class="between"><h3>'+esc(rid)+' · '+esc(r.kind)+'</h3>'+btn('补充说明','edit',rid)+'</div><small>'+esc([r.model,r.status,use,u.date||p.date||p.start||n.date].filter(Boolean).join(' · '))+'</small><p class="pad">'+esc(u.purpose||p.purpose||c.purpose||n.purpose||'目的待补充')+'</p><div class="result">'+esc(u.result||metric(r))+'</div>'+kv({...p,...(u.extra?{'手记参数':u.extra}:{})})+loc(r.path)+'<details><summary>原始精度与结果指纹</summary><pre>'+esc(JSON.stringify(r.p,null,2))+'</pre><code>'+esc(r.sha256)+'</code></details></div>'}
+ }else if(tab===tabs[1]){
+ html+='<div class="box"><h3>模型参数快照</h3>'+m.param.map(x=>kv(JSON.parse(x.parameters))+'<small>依据 · '+esc(x.evidence)+'</small>').join('')+(n.extra?'<p>'+esc(n.extra)+'</p>':'')+(!m.param.length&&!n.extra?'<p>暂无独立参数快照，请查阅运行记录或编辑档案。</p>':'')+'<p class="muted">模型摘要可能只覆盖部分工况。逐次输入以运行记录为准。</p></div>'
+ }else{
+ html+='<div class="box"><h3>版本关系</h3><p>'+esc(m.note)+'</p><p>父版本 '+(m.parent?btn(m.parent,'go',m.parent.replace('?',''),'link')+(m.parent.includes('?')?' 待核实':''):'未登记')+'</p><p>同一入口 '+models.filter(x=>x.id===m.id).map(x=>btn('v'+x.version,'go',ref(x),'link')).join(' ')+'</p><p>同指纹 '+other.map(x=>btn(ref(x),'go',ref(x),'link')).join(' ')+'</p><p>来源路径 '+esc(m.source||'未登记')+'</p><hr><small>主文件 SHA-256</small><p><code>'+esc(m.sha256)+'</code></p><small>快照指纹 · '+m.files+' 个文件</small><p><code>'+esc(m.package)+'</code></p><p class="muted">JMAG 含配套目录，其余按单文件校验。装配体相同不保证外部零件一致。</p></div>'
+ }
+ $('article').innerHTML=html
+}
+function modelActions(m){
+ const path=m.alternate||m.path, ext=path.split('.').pop().toLowerCase()
+
+ return '<div class="path">'+esc(path)+' '+btn('定位文件','reveal',key,'link')+' · '+btn('复制路径','copy',path,'link')+'</div>'+
+ (m.alternate?'<small>登记原路径 · '+esc(m.path)+'</small>':'')+
+ '<div class="row">'+btn('校验版本','verify',key)+btn('关联同版本路径','relink',key)+'</div>'+
+ (m.linked?'<small>仅保存路径和指纹，未创建模型备份。</small>':'')
+}
+function linkModel(relink){
+ const d=$('dialog')
+ d.innerHTML='<form><h2>'+(relink?'关联同版本路径':'添加模型')+'</h2><p class="pad muted">'+(relink?'请选择相同内容的文件。仅替换打开位置，保留原始记录。':'选择本机模型文件或粘贴完整路径。自动识别软件并校验文件，不复制工程。同路径内容改变后再次添加可登记新版本。')+'</p><div class="row"><input class="grow" name="path" placeholder="模型文件路径" required>'+btn('浏览…','pick')+'</div><p class="warn"></p><div class="between pad">'+btn('取消','cancel')+'<button class="primary">保存路径</button></div></form>'
+ d.showModal()
+ d.querySelector('form').onsubmit=async e=>{
+  e.preventDefault()
+  const button=e.submitter;button.disabled=true;button.textContent='正在校验…'
+  try{
+   let r=await api(relink?'relink':'link',{key,path:e.target.elements.path.value})
+   d.close();reset();key=r.key||key;tab='运行记录';rid=''
+   if(relink||r.exists)mode='history'
+   await load();$('aside .item.on')?.scrollIntoView({block:'nearest'});$('main').scrollTop=0
+   toast(r.exists?'该路径已登记，已定位到原档案':'路径已保存')
+  }catch(err){d.querySelector('.warn').textContent=err.message}
+  finally{button.disabled=false;button.textContent='保存路径'}
+ }
+}
+function edit(id,add){
+ let before=note(id),u=add?{}:before,d=$('dialog')
+ function field(k,t,area=false,required=false){return '<label>'+t+(area?'<textarea name="'+k+'" '+(required?'required':'')+'>'+esc(u[k])+'</textarea>':'<input name="'+k+'" type="'+(k==='date'?'date':'text')+'" value="'+esc(u[k])+'" '+(required?'required':'')+'>')+'</label>'}
+ d.innerHTML='<form><h2>'+(add?'补录已有运行':'编辑档案')+'</h2><code>'+esc(id)+'</code>'+(add?'<label>类型<select name="kind"><option value="SIM">仿真</option><option value="EXP">实验</option><option value="ANA">数据处理</option></select></label>':'')+field('title','名称')+field('date',add?'运行日期 *':'记录日期',false,add)+(!add&&id.includes('@')?field('tags','研究标签（以逗号分隔）'):'')+field('purpose','研究目的'+(add?' *':''),true,add)+field('extra','参数与单位',true)+field('result','结果与结论',true)+(add?field('path','结果文件路径 *（本机绝对路径）',false,true):'')+'<p class="muted">只在本机数据库中记录元数据。</p><p class="warn"></p><div class="between pad">'+btn('取消','cancel')+'<button class="primary">保存</button></div></form>'
+ d.showModal()
+ d.querySelector('form').onsubmit=async e=>{e.preventDefault();let submit=e.submitter;submit.disabled=true;try{let res=await api(add?'register':'note',{key:id,before,...Object.fromEntries(new FormData(e.target))});d.close();if(add){rid=res.run;tab='运行记录'}filter=tag='';$('#q').value='';await load();toast('已保存到本地')}catch(err){d.querySelector('.warn').textContent=err.message}finally{submit.disabled=false}}
+}
+function reset(){mode='models';filter=soft=tag='';$('#q').value=''}
+document.onclick=async e=>{
+ let b=e.target.closest('[data-act]');if(!b)return
+ let {act:a,val:v}=b.dataset
+ try{
+ if(e.target.type==='checkbox'){let id=e.target.value;pair=pair.includes(id)?pair.filter(k=>k!==id):[...pair.slice(-1),id];let scroll=$('.table').scrollTop;detail(models.find(m=>ref(m)===key));$('.table').scrollTop=scroll;if(pair.length===2)$('article > .box:nth-last-child(2)')?.scrollIntoView({block:'nearest'});return}
+ if(a==='edit'||a==='add')return edit(v,a==='add')
+ if(a==='cancel')return $('dialog').close()
+ if(a==='link'||a==='relink')return linkModel(a==='relink')
+ if(a==='pick'){
+  try{let r=await api('pick',{});if(r.path)$('dialog input').value=r.path}
+  catch(err){$('dialog .warn').textContent=err.message+'，请直接粘贴路径'}
+  return
+ }
+ if(['verify','reveal'].includes(a)){
+  const m=models.find(x=>ref(x)===v)
+  let label=b.textContent;b.disabled=true;b.textContent='处理中…'
+  try{const r=await api(a,{key:v});if(r.message)toast(r.message)}
+  catch(err){alert(err.message)}
+  finally{b.disabled=false;b.textContent=label}
+  return
+ }
+ if(a==='loc')return await api('reveal',{key:rid})
+ if(a==='copy'){await navigator.clipboard.writeText(v);return toast('已复制路径')}
+ if(a==='run'||a==='clear'||a==='tab'){let scroll=$('.table')?.scrollTop;if(a==='run'){rid=v;if(mode==='runs'){document.querySelectorAll('.item').forEach(el=>el.classList.toggle('on',el.dataset.val===key+'|'+rid))}}if(a==='clear')pair=[];if(a==='tab')tab=v;detail(models.find(m=>ref(m)===key));if(scroll&&$('.table'))$('.table').scrollTop=scroll;if(a==='run')$('article').lastElementChild.scrollIntoView({block:'nearest'});return}
+ if(a==='reset')reset()
+ if(a==='go'){reset();key=v;mode='history';tab='运行记录'}
+ if(a==='soft'){soft=v;filter=tag='';tab='运行记录';$('#q').value=''}
+ if(a==='mode'){mode=v;filter='';tab='运行记录'}
+ if(a==='choose'){[key,rid]=v.split('|');tab='运行记录'}
+ render();$('main').scrollTop=0;if(a!=='choose')$('aside').scrollTop=0
+ }catch(err){toast(err.message)}
+}
+document.onchange=e=>{if(e.target.id==='tag'){tag=e.target.value;render()}if(e.target.id==='filter'){filter=e.target.value;render()}}
+$('#q').oninput=()=>{tab='运行记录';render();$('aside').scrollTop=0}
+$('#refresh').onclick=()=>load().catch(e=>toast(e.message))
+setInterval(()=>api('ping').catch(()=>toast('服务已退出，请重新启动')),30000)
+load().catch(e=>$('article').textContent=e.message)
+</script></html>

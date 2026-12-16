@@ -1,0 +1,10 @@
+# Only publish the reviewed source set.
+*
+!/.gitignore
+!/app.py
+!/index.html
+!/winpicker.py
+!/test_app.py
+!/README.md
+!/LICENSE
+!/start.cmd
