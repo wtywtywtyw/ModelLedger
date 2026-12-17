@@ -3,6 +3,8 @@ import datetime
 import hashlib
 import json
 import os
+import re
+import shutil
 import secrets
 import sqlite3
 import subprocess
@@ -56,7 +58,7 @@ def path_of(raw):
     return path
 
 
-def pick():
+def pick(extra):
     if os.name != "nt":
         from tkinter import Tk, filedialog
         window = Tk()
@@ -66,7 +68,7 @@ def pick():
         finally:
             window.destroy()
     from winpicker import choose
-    return choose(root, types)
+    return choose(root, [*types, *extra])
 
 
 def view(db):
@@ -76,7 +78,8 @@ def view(db):
     return dict(models=list(current.values()), history=history,
                 runs=[item for item in items.values() if "run" in item],
                 notes={key[5:]: item for key, item in items.items() if key.startswith("note:")},
-                parameters=[], studies=[])
+                parameters=[], studies=[], software=items.get("software", {}),
+                assets=[v for k,v in items.items() if k.startswith("file:")])
 
 
 def put(db, key, item):
@@ -86,11 +89,61 @@ def put(db, key, item):
 
 def change(db, action, obj):
     key = obj.get("key", "")
+    data = view(db)
+    custom = data["software"]
     if action == "pick":
-        return {"path": pick()}
+        return {"path": pick(custom)}
+    if action == "software":
+        label = obj["name"].strip()
+        if not re.fullmatch(r"[\w .+#()-]{1,40}", label):
+            raise ValueError("请检查软件名")
+        for ext in re.split(r"[,，\s]+", obj["extensions"].strip().lower()):
+            ext = ext.removeprefix(".")
+            if not re.fullmatch("[a-z0-9_]{1,18}", ext) or ext in types or ext in custom:
+                raise ValueError("无效或重复扩展名 " + ext)
+            custom[ext] = label
+        put(db, "software", custom)
+        return {}
+    if action == "asset":
+        model = obj.get("model", "")
+        if model and not any(m["id"]+"@"+m["version"] == model for m in data["history"]):
+            raise ValueError("版本不存在")
+        allowed = {r["run"] for r in data["runs"] if r["model"] == model}
+        if not set(obj["runs"]) <= allowed:
+            raise ValueError("运行与模型不匹配")
+        fields = {k:obj.get(k,"").strip() for k in ("category","series","edition","description")}
+        fields.update(model=model, runs=obj["runs"], pending=bool(obj.get("pending")))
+        if key:
+            item = next(a for a in data["assets"] if a["key"] == key)
+            item.update(fields)
+        else:
+            source = path_of(obj["path"])
+            if source.suffix.lower()[1:] not in "doc docx pdf wps tex txt md csv xls xlsx png jpg jpeg tif json mat".split() or source.is_reserved():
+                raise ValueError("请选择文稿、数据或截图")
+            uid = uuid.uuid4().hex
+            key = "file:" + uid
+            dest = home / "attachments" / uid / source.name
+            dest.parent.mkdir(parents=True)
+            with source.open("rb") as src, dest.open("xb") as dst:
+                shutil.copyfileobj(src, dst)
+            h = digest(dest)
+            if digest(source) != h:
+                raise ValueError("复制期间原件变化")
+            item = dict(fields, key=key, path=str(dest), sha256=h, name=source.name)
+        put(db, key, item)
+        return {}
+    if key.startswith("file:") and action in ("verify","reveal"):
+        item = next(a for a in data["assets"] if a["key"] == key)
+        path = Path(item["path"])
+        if not path.resolve().is_relative_to(home.resolve()) or digest(path) != item["sha256"]:
+            raise ValueError("副本已改变")
+        if action == "verify":
+            return {"message":"校验一致"}
+        return reveal(path)
     if action == "link":
         path = path_of(obj["path"])
-        kind = types.get(path.suffix.lower()[1:])
+        ext = path.suffix.lower()[1:]
+        kind = types.get(ext, "USR" if ext in custom else None)
         if not kind:
             raise ValueError("不支持此文件格式")
         h, pkg, count = fingerprint(path)
@@ -101,7 +154,7 @@ def change(db, action, obj):
         mid = old[-1]["id"] if old else kind + "-" + uuid.uuid4().hex[:12]
         version = "1.0." + str(len(old))
         key = mid + "@" + version
-        put(db, key, dict(id=mid, version=version, sha256=h, package=pkg, files=count,
+        put(db, key, dict(id=mid, software=custom.get(ext), version=version, sha256=h, package=pkg, files=count,
                            path=str(path), status="路径引用", linked=True, source="",
                            parent=mid + "@" + old[-1]["version"] if old else "",
                            note="版本按同一路径登记顺序生成，仅保存指纹和元数据。"))
@@ -141,6 +194,11 @@ def change(db, action, obj):
             raise ValueError("内容有变化，请重新添加以登记新版本")
         return {"message": "校验一致"}
     if action == "reveal":
+        return reveal(path)
+    raise ValueError("不支持的操作")
+
+
+def reveal(path):
         if os.name == "nt":
             subprocess.Popen(["explorer.exe", "/select,", str(path)])
         elif sys.platform == "darwin":
@@ -148,7 +206,6 @@ def change(db, action, obj):
         else:
             subprocess.Popen(["xdg-open", str(path.parent)])
         return {}
-    raise ValueError("不支持的操作")
 
 
 def connect():

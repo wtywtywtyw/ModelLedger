@@ -39,6 +39,27 @@ class CatalogTest(unittest.TestCase):
                    title="test", extra="", purpose="unit test", result="ok", path=str(result)))
         self.assertEqual(app.view(self.db)["runs"][0]["model"], new["key"])
 
+    def test_materials(self):
+        def call(action, **kwargs):
+            return app.change(self.db, action, kwargs)
+        call("software", name="Example", extensions=".demo")
+        path = self.root / "sample.demo"
+        path.write_text("model")
+        model = call("link", path=str(path))["key"]
+        doc = self.root / "example.doc"
+        doc.write_text("first")
+        runs = [call("register", key=model, date="2000-01-01", title="test", extra="",
+                     purpose="test", result="", kind="ANA", path=str(doc))["run"] for _ in range(2)]
+        call("asset", model=model, runs=runs, path=str(doc), pending=True)
+        doc.write_text("second")
+        call("asset", model=model, runs=[], path=str(doc))
+        first, second = app.view(self.db)["assets"]
+        self.assertNotEqual(first["sha256"], second["sha256"])
+        call("verify", key=first["key"])
+        self.assertEqual(first["runs"], runs)
+        with self.assertRaises(ValueError):
+            call("asset", model="", runs=runs, path=str(doc))
+
     def test_companions(self):
         path = self.root / "sample.jproj"
         path.write_text("placeholder")
